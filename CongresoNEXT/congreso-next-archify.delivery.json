@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "28a05e0c-2f2b-48d9-a69e-06d75802bec0",
+  "status": "current",
+  "command": "deliver",
+  "type": "timeline",
+  "input": "C:\\Users\\jesus\\Downloads\\Practicas_INTEGRADORA_220772\\CongresoNEXT\\congreso-next.json",
+  "output": "C:\\Users\\jesus\\Downloads\\Practicas_INTEGRADORA_220772\\CongresoNEXT\\congreso-next-archify.html",
+  "specification": {
+    "sha256": "a93cfbf990a0ff3d4b80b8c44e37a535df836e984b3234d4a2c777d8a50a5746",
+    "bytes": 18084
+  },
+  "artifact": {
+    "sha256": "61849258fca7e6843313f7f8a748d0b52ec654a9e6305e892f3cc4780ca92335",
+    "bytes": 1004933
+  }
+}

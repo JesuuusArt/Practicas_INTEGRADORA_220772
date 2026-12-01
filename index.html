@@ -88,7 +88,10 @@
           <img class="brand-mark" src="./dibujo.jpg" alt="Logo Integradora" />
           <span>Integradora<small>Ingeniería en Desarrollo y Gestión de Software · UTXJ</small></span>
         </a>
-        <button class="theme-btn" id="themeBtn"><i class="fa-solid fa-moon"></i> Modo oscuro</button>
+        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+          <a class="theme-btn" href="CongresoNEXT/index.html" style="border-color: var(--primary); color: var(--primary);"><i class="fa-solid fa-timeline"></i> Congreso NEXT 2026</a>
+          <button class="theme-btn" id="themeBtn"><i class="fa-solid fa-moon"></i> Modo oscuro</button>
+        </div>
       </div>
     </header>
 
@@ -141,6 +144,15 @@
             <h3>Diagrama de Secuencia de Pantallas Móviles con 2 Roles</h3>
             <p>16 pantallas con sketches ilustrados para Oyente y Creador en Spotify; al hacer clic en un recuadro del diagrama se abre una ventana con la imagen de su sketch.</p>
             <span class="badge" style="background:rgba(29,185,84,0.18); color:#1db954;">🟢 Concluida (20 Firmas)</span>
+          </div>
+          <div class="select-card" data-practice="congreso" onclick="showPractice('congreso')">
+            <span class="num">CONGRESO NEXT 2026</span>
+            <h3>Línea del Tiempo Interactiva, Apuntes y Conclusiones</h3>
+            <p>Bitácora cronológica de las 23 conferencias y taller del Congreso NEXT 2026 (23–27 Nov), con asistencia acreditada, apuntes personales y respaldo Archify.</p>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-top:12px;">
+              <span class="badge" style="margin-top:0;">✅ 23 / 23 Sesiones Acreditadas</span>
+              <a class="badge" href="CongresoNEXT/index.html" onclick="event.stopPropagation();" style="margin-top:0; background:rgba(56,189,248,0.16); color:var(--primary); border:1px solid rgba(56,189,248,0.35);">Abrir Línea del Tiempo <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+            </div>
           </div>
         </div>
       </section>
@@ -306,6 +318,19 @@
           </ul>
         </div>
       </section>
+      <!-- CONGRESO NEXT 2026 -->
+      <section id="congreso" class="practice">
+        <div class="panel"><h3>🎓 Congreso NEXT 2026 — Línea del Tiempo Interactiva y Apuntes</h3>
+          <p>Línea del tiempo serpentina e interactiva con las <strong>23 conferencias magistrales y taller práctico</strong> del Congreso NEXT 2026 (División de Tecnologías de la Información · UTXJ), titular <strong>Jesus Alejandro Artiaga Morales</strong> (Matrícula: 220772 · Boleto <code>A8E08BC4</code>). Incluye registro de asistencia acreditada (✅), apuntes personales por ponencia, filtros por jornada y conclusiones generales.</p>
+          <p style="margin-bottom:0;"><a class="code-tab active" style="display:inline-flex; align-items:center; gap:6px;" href="CongresoNEXT/index.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i> Abrir Línea del Tiempo en pantalla completa</a> <a class="code-tab" style="display:inline-flex; align-items:center; gap:6px;" href="CongresoNEXT/congreso-next-archify.html" target="_blank" rel="noopener"><i class="fa-solid fa-diagram-project"></i> Abrir Diagrama Nativo Archify</a></p>
+        </div>
+        <div class="panel"><h3>🗺️ Línea del Tiempo Interactiva</h3>
+          <iframe class="diagram" style="height: 760px;" src="CongresoNEXT/index.html" title="Línea del Tiempo Congreso NEXT 2026"></iframe>
+        </div>
+        <div class="panel"><h3>📌 Conclusiones</h3>
+          <p>El Congreso NEXT 2026 integró los ejes técnicos clave de Ingeniería en Desarrollo y Gestión de Software: IA aplicada (PLN, LLMs, agentes autónomos y diagnóstico en salud), seguridad informática (ingeniería social, DevSecOps), gestión de fallos en producción (taller Error 500) y competencias humanas como la resiliencia, la ética y el trabajo colaborativo.</p>
+        </div>
+      </section>
     </main>
 
     <script>
@@ -330,6 +355,7 @@
         document.querySelectorAll('.select-card').forEach(c => c.classList.toggle('active', c.dataset.practice === id));
       }
       document.querySelector('.select-card[data-practice="p6"]').classList.add('active');
+      if (location.hash === '#congreso') showPractice('congreso');
 
       const codeFiles = {
         p6: [

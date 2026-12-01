@@ -1,0 +1,300 @@
+{
+  "schema_version": 1,
+  "diagram_type": "timeline",
+  "meta": {
+    "title": "Congreso NEXT 2026 — Línea del Tiempo e Itinerario Académico",
+    "subtitle": "Titular: Jesus Alejandro Artiaga Morales (Matrícula: 220772) · Ing. en Desarrollo y Gestión de Software (DTI - UTXJ) · Acceso Activo ID: A8E08BC4 · Asistencia Completa ✅",
+    "locale": "es",
+    "output": "CongresoNEXT/congreso-next-archify.html",
+    "evidence": "observed",
+    "timezone": "America/Mexico_City",
+    "quality_profile": "showcase",
+    "views": [
+      {
+        "id": "vista_lunes",
+        "label": "Lunes 23 Nov · Jornada Virtual (8)",
+        "focus": [
+          "lun_0900_pln",
+          "lun_1000_ia_responsable",
+          "lun_1100_llms_agentes",
+          "lun_1300_ing_social",
+          "lun_1400_ama_exgoogler",
+          "lun_1500_ia_desarrollo",
+          "lun_1600_robot_nav",
+          "lun_1700_analisis_datos"
+        ],
+        "note": "8 conferencias magistrales virtuales: PLN en español, IA responsable, agentes LLM, ingeniería social, desarrollo real, robótica y analítica."
+      },
+      {
+        "id": "vista_martes",
+        "label": "Martes 24 Nov · UTXJ y Taller (2)",
+        "focus": [
+          "mar_0930_sonrisa",
+          "mar_1300_taller_error500"
+        ],
+        "note": "Jornada presencial en la UTXJ: conferencia motivacional en Cancha Techada y taller práctico Error 500 en Laboratorio de Cómputo 3."
+      },
+      {
+        "id": "vista_miercoles",
+        "label": "Miércoles 25 Nov · Centro Cultural (6)",
+        "focus": [
+          "mie_0900_marcha_humana",
+          "mie_0950_estado_ia",
+          "mie_1040_seguridad_ia",
+          "mie_1200_ml_salud",
+          "mie_1250_diagnostico_ia",
+          "mie_1340_sueno_apnea"
+        ],
+        "note": "6 conferencias en el Centro Cultural Xicotepec sobre marcha humana, estado de la IA, ciberseguridad e IA en salud."
+      },
+      {
+        "id": "vista_viernes",
+        "label": "Viernes 27 Nov · Clausura UTXJ (7)",
+        "focus": [
+          "vie_0900_el_frenon",
+          "vie_1030_ia_tu_sabes",
+          "vie_1110_copilotos_aula",
+          "vie_1245_de_que_escuela",
+          "vie_1330_codigo_al_dato",
+          "vie_1415_mas_alla_producto",
+          "vie_1500_ecosistemas_digitales"
+        ],
+        "note": "7 conferencias de cierre en Cancha UTXJ sobre resiliencia, copilotos educativos, ingeniería de datos e innovación."
+      }
+    ]
+  },
+  "layout": {
+    "width": 1600,
+    "breaks": "auto"
+  },
+  "lanes": [
+    {
+      "id": "ia_datos",
+      "label": "IA, PLN y Ciencia de Datos"
+    },
+    {
+      "id": "software_agentes",
+      "label": "Desarrollo, Agentes y Robótica"
+    },
+    {
+      "id": "ciberseguridad_taller",
+      "label": "Ciberseguridad y Talleres"
+    },
+    {
+      "id": "ia_salud",
+      "label": "IA en Salud y Bioingeniería"
+    },
+    {
+      "id": "innovacion_liderazgo",
+      "label": "Ética, Innovación y Liderazgo"
+    }
+  ],
+  "events": [
+    {
+      "id": "lun_0900_pln",
+      "at": "2026-11-23T09:00:00-06:00",
+      "title": "✅ De las Palabras a la IA: PLN en Español — Dr. Victor G. Morales",
+      "lane": "ia_datos",
+      "kind": "recovery",
+      "detail": "Conferencia Magistral | Ponente: Dr. Victor Giovanni Morales Trujillo | Lugar: Conferencia Virtual | Estatus: ✅ Entrada y Salida Registradas. Mis apuntes: El español tiene modismos, acentos y ambigüedad morfológica que complican el PLN. Revisamos cómo evolucionaron los modelos desde tokenización clásica y word embeddings hasta Transformers adaptados a corpus en español."
+    },
+    {
+      "id": "lun_1000_ia_responsable",
+      "at": "2026-11-23T10:00:00-06:00",
+      "title": "✅ IA Responsable e Inclusiva: Sesgos y Transparencia — Dra. Yenny Villuendas-Rey",
+      "lane": "innovacion_liderazgo",
+      "kind": "recovery",
+      "detail": "Conferencia Magistral | Ponente: Dra. Yenny Villuendas-Rey | Lugar: Conferencia Virtual | Estatus: ✅ Entrada y Salida Registradas. Mis apuntes: Un algoritmo hereda los sesgos de los datos con los que se entrena. Es clave auditar datasets, cuidar la representación equitativa y aplicar técnicas de explicabilidad (XAI) antes de liberar un sistema."
+    },
+    {
+      "id": "lun_1100_llms_agentes",
+      "at": "2026-11-23T11:00:00-06:00",
+      "title": "✅ Cómo trabajar con IA, LLMs y Agentes sin quedarte atrás — Mtra. Erika Vilches",
+      "lane": "software_agentes",
+      "kind": "recovery",
+      "detail": "Conferencia Magistral | Ponente: Mtra. Erika Vilches González | Lugar: Conferencia Virtual | Estatus: ✅ Entrada y Salida Registradas. Mis apuntes: Pasar de prompts simples a agentes con memoria, RAG y uso de herramientas (tool calling) cambia por completo cómo desarrollamos software. La clave es saber orquestar y validar sus salidas."
+    },
+    {
+      "id": "lun_1300_ing_social",
+      "at": "2026-11-23T13:00:00-06:00",
+      "title": "✅ Hackeando Mentes: Ingeniería Social en México — MGTI Ricardo L. Ignacio",
+      "lane": "ciberseguridad_taller",
+      "kind": "recovery",
+      "detail": "Conferencia Magistral | Ponente: MGTI Ricardo Luis Ignacio Sánchez | Lugar: Conferencia virtual | Estatus: ✅ Entrada y Salida Registradas. Mis apuntes: El factor humano sigue siendo el vector más atacado. Vimos casos reales en México de phishing, vishing y suplantación potenciados con IA, y medidas prácticas como MFA, verificación de identidad y Zero Trust."
+    },
+    {
+      "id": "lun_1400_ama_exgoogler",
+      "at": "2026-11-23T14:00:00-06:00",
+      "title": "✅ Ask Me Anything: Ex-Googler en IA Responsable — Dr. Héctor M. Pérez",
+      "lane": "innovacion_liderazgo",
+      "kind": "recovery",
+      "detail": "Conferencia Magistral | Ponente: Dr. Héctor Manuel Pérez Urbina | Lugar: Conferencia Virtual | Estatus: ✅ Entrada y Salida Registradas. Mis apuntes: Charla muy práctica sobre cómo entrar a grandes empresas de tecnología y emprender en IA: dominar fundamentos de programación, armar un portafolio con proyectos reales y diseñar productos éticos."
+    },
+    {
+      "id": "lun_1500_ia_desarrollo",
+      "at": "2026-11-23T15:00:00-06:00",
+      "title": "✅ IA en Entornos de Desarrollo Reales — I.S.C. Irving Jahir Ramírez",
+      "lane": "software_agentes",
+      "kind": "recovery",
+      "detail": "Conferencia Magistral | Ponente: I.S.C Irving Jahir Ramírez Flores | Lugar: Conferencia virtual | Estatus: ✅ Entrada y Salida Registradas. Mis apuntes: Usar asistentes de código agiliza pruebas unitarias, documentación y refactorización, pero nunca sustituye la revisión humana de seguridad, arquitectura y lógica de negocio."
+    },
+    {
+      "id": "lun_1600_robot_nav",
+      "at": "2026-11-23T16:00:00-06:00",
+      "title": "✅ Multimodal Architecture for Mobile Robot Navigation — Mtro. Alexander Agudelo",
+      "lane": "software_agentes",
+      "kind": "recovery",
+      "detail": "Conferencia Magistral | Ponente: Mtro. Alexander Agudelo Cardenas | Lugar: Conferencia Virtual | Estatus: ✅ Entrada y Salida Registradas. Mis apuntes: Arquitectura multimodal que combina comandos en lenguaje natural con aprendizaje por demostración (LfD) para que robots móviles naveguen de forma segura en espacios reales."
+    },
+    {
+      "id": "lun_1700_analisis_datos",
+      "at": "2026-11-23T17:00:00-06:00",
+      "title": "✅ Análisis de Datos para Decisiones Estratégicas — Dra. Lesly K. Herrera",
+      "lane": "ia_datos",
+      "kind": "recovery",
+      "detail": "Conferencia Magistral | Ponente: Dra. Lesly Katherin Herrera Riveros | Lugar: Conferencia Virtual | Estatus: ✅ Entrada y Salida Registradas. Mis apuntes: Los datos sin limpieza ni contexto no sirven. Aprendí la importancia de diseñar flujos ETL confiables y traducir métricas técnicas a indicadores (KPIs) claros para tomar decisiones."
+    },
+    {
+      "id": "mar_0930_sonrisa",
+      "at": "2026-11-24T09:30:00-06:00",
+      "title": "✅ Qué nadie robe tu sonrisa — Francisco Xavier Callejas (Cancha UTXJ)",
+      "lane": "innovacion_liderazgo",
+      "kind": "recovery",
+      "detail": "Conferencia Magistral (con Video Info.) | Ponente: Francisco Xavier Callejas Ramírez | Lugar: Cancha techada de la UTXJ | Estatus: ✅ Asistencia Registrada. Mis apuntes: Plática enfocada en inteligencia emocional, actitud positiva y manejo de estrés. En proyectos de software colaborativos la salud mental y el trato humano hacen toda la diferencia."
+    },
+    {
+      "id": "mar_1300_taller_error500",
+      "at": "2026-11-24T13:00:00-06:00",
+      "title": "✅ Taller: Error 500: tic, tac, $$ — Ing. Noé Aguilar Farias (Lab. Cómputo 3)",
+      "lane": "ciberseguridad_taller",
+      "kind": "action",
+      "detail": "Taller Práctico | Ponente: Ing. Noé Aguilar Farias | Lugar: Laboratorio de Cómputo 3 | Estatus: ✅ Asistencia Registrada. Mis apuntes: Cada minuto con un Error 500 en producción cuesta dinero y confianza. Practicamos lectura rápida de logs, diagnóstico de excepciones en servidor/BD, health checks y estrategias de recuperación."
+    },
+    {
+      "id": "mie_0900_marcha_humana",
+      "at": "2026-11-25T09:00:00-06:00",
+      "title": "✅ Análisis de la Marcha Humana con IA y Ambientes Virtuales — Dr. Juan C. González",
+      "lane": "ia_salud",
+      "kind": "recovery",
+      "detail": "Conferencia Magistral | Ponente: Dr. Juan Carlos González Islas | Lugar: Centro Cultural Xicotepec | Estatus: ✅ Asistencia Registrada. Mis apuntes: Uso de visión por computadora y entornos virtuales para analizar patrones biomecánicos de la marcha humana, ayudando a diagnósticos de rehabilitación de forma no invasiva."
+    },
+    {
+      "id": "mie_0950_estado_ia",
+      "at": "2026-11-25T09:50:00-06:00",
+      "title": "✅ Estado Actual de la Inteligencia Artificial — Dr. Felix A. Castro",
+      "lane": "ia_datos",
+      "kind": "recovery",
+      "detail": "Conferencia Magistral | Ponente: Dr. Felix Agustín Castro Espinoza | Lugar: Centro Cultural Xicotepec | Estatus: ✅ Asistencia Registrada. Mis apuntes: Repaso del estado del arte de la IA generativa y multimodal, entendiendo tanto su potencial como sus limitaciones actuales (alucinaciones, consumo computacional y verificación)."
+    },
+    {
+      "id": "mie_1040_seguridad_ia",
+      "at": "2026-11-25T10:40:00-06:00",
+      "title": "✅ Conectar, Proteger y Evolucionar: Seguridad en la Era de la IA — Ing. Sergio Cruz",
+      "lane": "ciberseguridad_taller",
+      "kind": "recovery",
+      "detail": "Conferencia Magistral | Ponente: Ing. Sergio Cruz Molina | Lugar: Centro Cultural Xicotepec | Estatus: ✅ Asistencia Registrada. Mis apuntes: La IA acelera tanto los ciberataques como la defensa inteligente. Es indispensable aplicar DevSecOps desde el desarrollo, monitorear anomalías y proteger credenciales y APIs."
+    },
+    {
+      "id": "mie_1200_ml_salud",
+      "at": "2026-11-25T12:00:00-06:00",
+      "title": "✅ Machine Learning: Aplicaciones en la Salud — Dra. Abril V. Uriarte",
+      "lane": "ia_salud",
+      "kind": "recovery",
+      "detail": "Conferencia Magistral | Ponente: Dra. Abril Valeria Uriarte Arcia | Lugar: Centro Cultural Xicotepec | Estatus: ✅ Asistencia Registrada. Mis apuntes: Cómo los algoritmos de aprendizaje automático clasifican riesgo clínico y apoyan la prevención de enfermedades, exigiendo alta calidad en los datos y privacidad del paciente."
+    },
+    {
+      "id": "mie_1250_diagnostico_ia",
+      "at": "2026-11-25T12:50:00-06:00",
+      "title": "✅ Transición hacia el Diagnóstico Médico Aumentado por IA — Dr. Antonio Alarcón",
+      "lane": "ia_salud",
+      "kind": "recovery",
+      "detail": "Conferencia Magistral | Ponente: Dr. Antonio Alarcón Paredes | Lugar: Centro Cultural Xicotepec | Estatus: ✅ Asistencia Registrada. Mis apuntes: La IA funciona como copiloto clínico para analizar estudios médicos con mayor precisión y rapidez, reduciendo falsos negativos sin reemplazar el criterio del médico."
+    },
+    {
+      "id": "mie_1340_sueno_apnea",
+      "at": "2026-11-25T13:40:00-06:00",
+      "title": "✅ Descifrando el Sueño: IA en la Apnea Obstructiva — Dr. Elías J. Ventura",
+      "lane": "ia_salud",
+      "kind": "recovery",
+      "detail": "Conferencia Magistral | Ponente: Dr. Elías Jesús Ventura Molina | Lugar: Centro Cultural Xicotepec | Estatus: ✅ Asistencia Registrada. Mis apuntes: Procesamiento de señales fisiológicas y estudios de sueño mediante redes neuronales para detectar apnea obstructiva de forma oportuna y accesible."
+    },
+    {
+      "id": "vie_0900_el_frenon",
+      "at": "2026-11-27T09:00:00-06:00",
+      "title": "✅ EL FRENÓN — Atleta Duilio Jared Carrillo González (Cancha UTXJ)",
+      "lane": "innovacion_liderazgo",
+      "kind": "recovery",
+      "detail": "Conferencia Magistral | Ponente: Duilio Jared Carrillo González | Lugar: Cancha techada de la UTXJ | Estatus: ✅ Asistencia Registrada (incluye registro preliminar de plataforma: Dom 27 Nov 2016 10:30). Mis apuntes: Historia de disciplina deportiva y resiliencia frente a los 'frenones' de la vida. Me recordó que la constancia ante los obstáculos define el cierre de nuestra carrera."
+    },
+    {
+      "id": "vie_1030_ia_tu_sabes",
+      "at": "2026-11-27T10:30:00-06:00",
+      "title": "✅ IA - ¿tú sabes? — L.S.C.A. Raúl E. Gonzalez Argote",
+      "lane": "ia_datos",
+      "kind": "recovery",
+      "detail": "Conferencia Magistral | Ponente: L.S.C.A. Raúl Eduardo Gonzalez Argote | Lugar: Cancha techada de la UTXJ | Estatus: ✅ Asistencia Registrada. Mis apuntes: Reflexión crítica sobre entender qué hay detrás de la IA (lógica, probabilidad y datos) en lugar de usarla como caja negra sin comprender sus resultados."
+    },
+    {
+      "id": "vie_1110_copilotos_aula",
+      "at": "2026-11-27T11:10:00-06:00",
+      "title": "✅ Copilotos en el Aula: Código y Educación con IA — Ing. Fernando A. Aguilar",
+      "lane": "software_agentes",
+      "kind": "recovery",
+      "detail": "Conferencia Magistral | Ponente: Ing. Fernando Alberto Aguilar Cano | Lugar: Cancha techada de la UTXJ | Estatus: ✅ Asistencia Registrada. Mis apuntes: Los copilotos de código en la universidad deben potenciar la lógica, la depuración y la comprensión de algoritmos, no sustituir el aprendizaje personal."
+    },
+    {
+      "id": "vie_1245_de_que_escuela",
+      "at": "2026-11-27T12:45:00-06:00",
+      "title": "✅ ¿De qué escuela vienes? — I.T.I.C. Rodolfo J. Cuevas Cabrera",
+      "lane": "innovacion_liderazgo",
+      "kind": "recovery",
+      "detail": "Conferencia Magistral | Ponente: I.T.I.C Rodolfo J. Cuevas Cabrera | Lugar: Cancha techada de la UTXJ | Estatus: ✅ Asistencia Registrada. Mis apuntes: Más allá de la institución, en el mercado laboral destacamos por nuestra actitud, ética profesional, capacidad de resolver problemas reales y aprendizaje continuo."
+    },
+    {
+      "id": "vie_1330_codigo_al_dato",
+      "at": "2026-11-27T13:30:00-06:00",
+      "title": "✅ Del Código al Dato: Tecnología del Futuro — Ing. Uriel A. Leal Romero",
+      "lane": "ia_datos",
+      "kind": "recovery",
+      "detail": "Conferencia Magistral | Ponente: Ing. Uriel Arturo Leal Romero | Lugar: Cancha techada de la UTXJ | Estatus: ✅ Asistencia Registrada. Mis apuntes: El software moderno gira alrededor del dato: su calidad, trazabilidad, almacenamiento y explotación inteligente determinan el valor real de cualquier plataforma."
+    },
+    {
+      "id": "vie_1415_mas_alla_producto",
+      "at": "2026-11-27T14:15:00-06:00",
+      "title": "✅ Más Allá del Producto: Personas, Procesos e Innovación — I.T.I.C. Edith Calva",
+      "lane": "innovacion_liderazgo",
+      "kind": "recovery",
+      "detail": "Conferencia Magistral | Ponente: I.T.I.C. Edith Calva Pacheco | Lugar: Cancha techada de la UTXJ | Estatus: ✅ Asistencia Registrada. Mis apuntes: Un buen producto tecnológico nace de equilibrar tres pilares: empatía con las personas usuarias, procesos de ingeniería bien definidos e innovación constante."
+    },
+    {
+      "id": "vie_1500_ecosistemas_digitales",
+      "at": "2026-11-27T15:00:00-06:00",
+      "title": "✅ Ecosistemas Digitales — M.B.A. Perla Salcedo Sánchez (Cancha UTXJ)",
+      "lane": "software_agentes",
+      "kind": "recovery",
+      "detail": "Conferencia Magistral | Ponente: M.B.A. Perla Salcedo Sánchez | Lugar: Cancha techada de la UTXJ | Estatus: ✅ Asistencia Registrada. Mis apuntes: Cierre del congreso sobre cómo las plataformas, APIs, servicios cloud y modelos de negocio colaboran para construir ecosistemas digitales escalables."
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Boleto Oficial Congreso NEXT 2026 · Control de Acceso",
+      "items": [
+        "Titular: Jesus Alejandro Artiaga Morales · Matrícula: 220772",
+        "Área: División de Carrera Área Tecnologías de la Información (UTXJ)",
+        "Programa Educativo: Ingeniería en Desarrollo y Gestión de Software",
+        "Estatus: ACCESO OFICIAL ACTIVO · ID de Boleto: A8E08BC4 · Asistencia Total ✅"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Conclusiones Generales del Congreso NEXT 2026",
+      "items": [
+        "1. La Inteligencia Artificial (PLN, LLMs, agentes autónomos y copilotos) no reemplaza al desarrollador, pero exige dominar fundamentos sólidos y validación crítica.",
+        "2. La seguridad informática (ingeniería social, DevSecOps y Zero Trust) y la ética/transparencia en los datos deben integrarse desde el diseño del sistema.",
+        "3. Los datos y la bioingeniería demuestran el impacto social directo de la tecnología en medicina, rehabilitación, analítica y toma de decisiones.",
+        "4. La formación integral en IDGS combina excelencia técnica (diagnóstico de fallos como Error 500, arquitecturas y ecosistemas digitales) con resiliencia, empatía y trabajo en equipo."
+      ]
+    }
+  ]
+}
