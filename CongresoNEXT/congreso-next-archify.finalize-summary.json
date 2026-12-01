@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "timeline",
+  "quality": "showcase",
+  "specification": {
+    "path": "C:\\Users\\jesus\\Downloads\\Practicas_INTEGRADORA_220772\\CongresoNEXT\\congreso-next.json",
+    "sha256": "a93cfbf990a0ff3d4b80b8c44e37a535df836e984b3234d4a2c777d8a50a5746",
+    "bytes": 18084
+  },
+  "artifact": {
+    "path": "C:\\Users\\jesus\\Downloads\\Practicas_INTEGRADORA_220772\\CongresoNEXT\\congreso-next-archify.html",
+    "sha256": "61849258fca7e6843313f7f8a748d0b52ec654a9e6305e892f3cc4780ca92335",
+    "bytes": 1004933
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "C:\\Users\\jesus\\Downloads\\Practicas_INTEGRADORA_220772\\CongresoNEXT\\congreso-next-archify.finalize.json",
+    "summaryReceipt": "C:\\Users\\jesus\\Downloads\\Practicas_INTEGRADORA_220772\\CongresoNEXT\\congreso-next-archify.finalize-summary.json",
+    "browserCheckReceipt": "C:\\Users\\jesus\\Downloads\\Practicas_INTEGRADORA_220772\\CongresoNEXT\\congreso-next-archify.browser-check.json"
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.3",
+    "availableVersion": "3.3.2",
+    "releaseNotes": null,
+    "checkedAt": "2026-11-30T23:39:33.451Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 5163,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}
