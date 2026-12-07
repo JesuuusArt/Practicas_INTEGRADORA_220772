@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Infografía: Subir app Flutter a Play Store | 220772</title>
+  <meta name="description" content="Infografía visual y fácil de leer para publicar una aplicación Flutter en Google Play Store." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <style>
+    :root {
+      --bg: #070d19;
+      --bg-2: #0d1628;
+      --card: rgba(17, 26, 46, 0.78);
+      --card-soft: rgba(25, 37, 63, 0.55);
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(148, 163, 184, 0.28);
+      --text: #f1f5f9;
+      --muted: #9fb0c7;
+      --flutter: #38bdf8;
+      --play: #10b981;
+      --violet: #a78bfa;
+      --amber: #fbbf24;
+      --rose: #fb7185;
+      --teal: #2dd4bf;
+      --code-bg: #050a14;
+      --shadow: 0 18px 42px rgba(2, 6, 23, 0.45);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    [data-theme="light"] {
+      --bg: #f5f7fb;
+      --bg-2: #eaeff7;
+      --card: rgba(255, 255, 255, 0.92);
+      --card-soft: rgba(241, 245, 249, 0.9);
+      --border: rgba(15, 23, 42, 0.08);
+      --border-strong: rgba(15, 23, 42, 0.16);
+      --text: #0f172a;
+      --muted: #475569;
+      --flutter: #0284c7;
+      --play: #059669;
+      --violet: #7c3aed;
+      --amber: #d97706;
+      --rose: #e11d48;
+      --teal: #0d9488;
+      --code-bg: #0f172a;
+      --shadow: 0 16px 38px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background: linear-gradient(160deg, var(--bg), var(--bg-2));
+      line-height: 1.55;
+      min-height: 100vh;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; }
+
+    .glow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(560px circle at 12% 8%, rgba(56, 189, 248, 0.14), transparent 65%),
+        radial-gradient(540px circle at 88% 18%, rgba(16, 185, 129, 0.12), transparent 65%),
+        radial-gradient(520px circle at 50% 92%, rgba(139, 92, 246, 0.10), transparent 65%);
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      width: min(1060px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    /* Minimal Topbar */
+    .topbar {
+      position: sticky;
+      top: 12px;
+      z-index: 40;
+      margin-top: 14px;
+      padding: 10px 16px;
+      border-radius: 18px;
+      background: var(--card);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: "Outfit", sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #38bdf8, #10b981);
+      color: #fff;
+      font-size: 0.95rem;
+    }
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .pill-progress {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.32);
+      color: var(--play);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--card-soft);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.18s var(--ease), border-color 0.18s ease;
+    }
+    .btn:hover { transform: translateY(-1px); border-color: var(--flutter); }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 40px 0 28px;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: var(--flutter);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      font-family: "Outfit", sans-serif;
+      font-size: clamp(2rem, 4.4vw, 3.1rem);
+      line-height: 1.08;
+      margin: 0 auto 12px;
+      max-width: 18ch;
+      letter-spacing: -0.02em;
+    }
+    .hero h1 span {
+      background: linear-gradient(120deg, #38bdf8, #10b981);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero p {
+      margin: 0 auto 24px;
+      max-width: 54ch;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    /* 4 Key Numbers */
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+    .kpi {
+      padding: 16px 14px;
+      border-radius: 18px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+    .kpi strong {
+      display: block;
+      font-family: "Outfit", sans-serif;
+      font-size: 1.45rem;
+      line-height: 1.1;
+      margin-bottom: 4px;
+    }
+    .kpi span {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    /* 6-Step Bento Grid (Scannable at a glance!) */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin: 28px 0;
+    }
+    .step-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 24px;
+      border-radius: 24px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      transition: transform 0.2s var(--ease), border-color 0.2s ease;
+    }
+    .step-card:hover {
+      transform: translateY(-3px);
+      border-color: color-mix(in srgb, var(--accent) 50%, var(--border));
+    }
+    .step-card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: var(--accent);
+    }
+    .step-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .step-num {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-family: "Outfit", sans-serif;
+      font-weight: 800;
+      font-size: 1rem;
+      color: #fff;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+    .step-badge small {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+    }
+    .step-badge h2 {
+      font-family: "Outfit", sans-serif;
+      font-size: 1.24rem;
+      margin: 0;
+      line-height: 1.15;
+    }
+    .check-btn {
+      border: 1px solid var(--border-strong);
+      background: var(--card-soft);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+      transition: all 0.2s ease;
+    }
+    .check-btn.done {
+      background: rgba(16, 185, 129, 0.16);
+      border-color: rgba(16, 185, 129, 0.45);
+      color: var(--play);
+    }
+
+    .clean-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .clean-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+    .clean-list li i {
+      color: var(--accent);
+      margin-top: 4px;
+      flex-shrink: 0;
+      font-size: 0.85rem;
+    }
+    .clean-list strong { color: var(--text); }
+
+    code.tag {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.79rem;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: color-mix(in srgb, var(--accent) 14%, transparent);
+      color: var(--text);
+    }
+
+    /* Short Command Strip */
+    .cmd-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 13px;
+      border-radius: 13px;
+      background: var(--code-bg);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.78rem;
+      color: #e2e8f0;
+      overflow-x: auto;
+    }
+    .cmd-box span { white-space: nowrap; }
+    .copy-mini {
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      background: rgba(255, 255, 255, 0.08);
+      color: #e2e8f0;
+      border-radius: 8px;
+      padding: 4px 9px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .copy-mini.copied { background: rgba(16, 185, 129, 0.28); border-color: #10b981; color: #6ee7b7; }
+
+    /* Optional Expandable Details (Keeps infographic clean!) */
+    details.extra {
+      margin-top: 10px;
+      border-radius: 12px;
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      font-size: 0.8rem;
+    }
+    details.extra summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--accent);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    details.extra pre {
+      margin: 10px 0 2px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--code-bg);
+      color: #e2e8f0;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.74rem;
+      overflow-x: auto;
+    }
+
+    /* Visual Assets Strip */
+    .assets-bar {
+      padding: 22px 24px;
+      border-radius: 24px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .section-head h3 {
+      font-family: "Outfit", sans-serif;
+      font-size: 1.18rem;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .section-head span { font-size: 0.8rem; color: var(--muted); }
+
+    .assets-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .asset-chip {
+      padding: 15px;
+      border-radius: 16px;
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      text-align: center;
+    }
+    .asset-chip i {
+      font-size: 1.3rem;
+      color: var(--amber);
+      margin-bottom: 8px;
+    }
+    .asset-chip strong { display: block; font-size: 0.9rem; margin-bottom: 2px; }
+    .asset-chip span { font-size: 0.78rem; color: var(--muted); font-family: "JetBrains Mono", monospace; }
+
+    /* Quick Do / Don't */
+    .rules-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 34px;
+    }
+    .rule-card {
+      padding: 22px 24px;
+      border-radius: 22px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+    .rule-card h3 {
+      font-family: "Outfit", sans-serif;
+      margin: 0 0 12px;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px 0 36px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+    @media (max-width: 820px) {
+      .steps-grid, .rules-grid { grid-template-columns: 1fr; }
+      .kpi-row, .assets-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 480px) {
+      .kpi-row, .assets-grid { grid-template-columns: 1fr; }
+    }
+    @media print {
+      .glow, .topbar, .copy-mini, .check-btn { display: none !important; }
+      body { background: #fff !important; color: #0f172a !important; }
+      .step-card, .kpi, .assets-bar, .rule-card {
+        background: #fff !important;
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="glow" aria-hidden="true"></div>
+
+  <div class="container">
+    <header class="topbar">
+      <div class="brand">
+        <a class="btn" href="../index.html"><i class="fa-solid fa-arrow-left"></i> Portafolio</a>
+        <div class="brand-icon"><i class="fa-brands fa-google-play"></i></div>
+        <span>Flutter → Play Store</span>
+      </div>
+      <div class="actions">
+        <span class="pill-progress" id="progressPill">0 / 6 pasos</span>
+        <button class="btn" onclick="window.print()" type="button"><i class="fa-solid fa-print"></i> PDF</button>
+        <button class="btn" id="themeBtn" type="button"><i class="fa-solid fa-sun"></i> Claro</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <span class="eyebrow"><i class="fa-solid fa-bolt"></i> Guía Visual Rápida</span>
+      <h1>Publica tu app de <span>Flutter en Play Store</span></h1>
+      <p>Todo el proceso resumido en 6 pasos claros: prepara tu proyecto, fírmalo, genera el <code class="tag">.aab</code> y lánzalo sin rechazos.</p>
+
+      <div class="kpi-row">
+        <div class="kpi"><strong style="color: var(--play);">$25 USD</strong><span>Pago único Play Console</span></div>
+        <div class="kpi"><strong style="color: var(--flutter);">.AAB</strong><span>Formato obligatorio</span></div>
+        <div class="kpi"><strong style="color: var(--rose);">14 días</strong><span>Prueba cerrada (cuentas nuevas)</span></div>
+        <div class="kpi"><strong style="color: var(--amber);">2 – 7 días</strong><span>Revisión de Google</span></div>
+      </div>
+    </section>
+
+    <!-- 6 CLEAN SCANNABLE CARDS -->
+    <section class="steps-grid">
+      <!-- PASO 1 -->
+      <article class="step-card" style="--accent: var(--flutter);">
+        <div>
+          <div class="step-top">
+            <div class="step-badge">
+              <div class="step-num">01</div>
+              <div><small>Configuración</small><h2>Prepara tu app</h2></div>
+            </div>
+            <button class="check-btn" data-step="1" type="button"><i class="fa-regular fa-circle"></i> Listo</button>
+          </div>
+          <ul class="clean-list">
+            <li><i class="fa-solid fa-check"></i><span>Cambia el <code class="tag">applicationId</code> (nunca dejes <code class="tag">com.example</code>).</span></li>
+            <li><i class="fa-solid fa-check"></i><span>Define versión en <code class="tag">pubspec.yaml</code>: ej. <code class="tag">1.0.0+1</code>.</span></li>
+            <li><i class="fa-solid fa-check"></i><span>Genera tu ícono adaptativo y quita permisos que no uses.</span></li>
+          </ul>
+        </div>
+        <div class="cmd-box">
+          <span id="cmd1">dart run flutter_launcher_icons</span>
+          <button class="copy-mini" data-copy="cmd1" type="button">Copiar</button>
+        </div>
+      </article>
+
+      <!-- PASO 2 -->
+      <article class="step-card" style="--accent: var(--violet);">
+        <div>
+          <div class="step-top">
+            <div class="step-badge">
+              <div class="step-num">02</div>
+              <div><small>Seguridad</small><h2>Firma con Keystore</h2></div>
+            </div>
+            <button class="check-btn" data-step="2" type="button"><i class="fa-regular fa-circle"></i> Listo</button>
+          </div>
+          <ul class="clean-list">
+            <li><i class="fa-solid fa-check"></i><span>Crea tu llave <code class="tag">upload-keystore.jks</code> con <code class="tag">keytool</code>.</span></li>
+            <li><i class="fa-solid fa-check"></i><span>Guarda las claves en <code class="tag">android/key.properties</code> (sin subirlo a Git).</span></li>
+            <li><i class="fa-solid fa-check"></i><span>Activa la firma <code class="tag">release</code> en <code class="tag">build.gradle.kts</code>.</span></li>
+          </ul>
+        </div>
+        <div>
+          <div class="cmd-box">
+            <span id="cmd2">keytool -genkey -v -keystore android/app/upload-keystore.jks -keyalg RSA -keysize 2048 -validity 10000 -alias upload</span>
+            <button class="copy-mini" data-copy="cmd2" type="button">Copiar</button>
+          </div>
+          <details class="extra">
+            <summary><span>Ver plantilla de <code class="tag">key.properties</code></span><i class="fa-solid fa-chevron-down"></i></summary>
+            <pre>storePassword=TU_PASSWORD
+keyPassword=TU_PASSWORD
+keyAlias=upload
+storeFile=upload-keystore.jks</pre>
+          </details>
+        </div>
+      </article>
+
+      <!-- PASO 3 -->
+      <article class="step-card" style="--accent: var(--play);">
+        <div>
+          <div class="step-top">
+            <div class="step-badge">
+              <div class="step-num">03</div>
+              <div><small>Compilación</small><h2>Genera el App Bundle</h2></div>
+            </div>
+            <button class="check-btn" data-step="3" type="button"><i class="fa-regular fa-circle"></i> Listo</button>
+          </div>
+          <ul class="clean-list">
+            <li><i class="fa-solid fa-check"></i><span>Google Play exige <code class="tag">.aab</code> (no <code class="tag">.apk</code>) para optimizar descargas.</span></li>
+            <li><i class="fa-solid fa-check"></i><span>Pruébalo antes en un teléfono físico en modo <code class="tag">--release</code>.</span></li>
+            <li><i class="fa-solid fa-check"></i><span>Tu archivo final queda en <code class="tag">build/app/outputs/bundle/release/</code>.</span></li>
+          </ul>
+        </div>
+        <div class="cmd-box">
+          <span id="cmd3">flutter clean &amp;&amp; flutter build appbundle --release</span>
+          <button class="copy-mini" data-copy="cmd3" type="button">Copiar</button>
+        </div>
+      </article>
+
+      <!-- PASO 4 -->
+      <article class="step-card" style="--accent: var(--amber);">
+        <div>
+          <div class="step-top">
+            <div class="step-badge">
+              <div class="step-num">04</div>
+              <div><small>Tienda</small><h2>Configura Play Console</h2></div>
+            </div>
+            <button class="check-btn" data-step="4" type="button"><i class="fa-regular fa-circle"></i> Listo</button>
+          </div>
+          <ul class="clean-list">
+            <li><i class="fa-solid fa-check"></i><span>Crea tu cuenta de desarrollador (<strong>$25 USD</strong>) y verifica identidad.</span></li>
+            <li><i class="fa-solid fa-check"></i><span>Activa <strong>Play App Signing</strong> para proteger tu clave ante pérdidas.</span></li>
+            <li><i class="fa-solid fa-check"></i><span>Sube nombre, descripciones, gráficos y <strong>Política de Privacidad HTTPS</strong>.</span></li>
+          </ul>
+        </div>
+        <div class="cmd-box" style="justify-content: center; color: #cbd5e1;">
+          <span>play.google.com/console → Crear aplicación</span>
+        </div>
+      </article>
+
+      <!-- PASO 5 -->
+      <article class="step-card" style="--accent: var(--rose);">
+        <div>
+          <div class="step-top">
+            <div class="step-badge">
+              <div class="step-num">05</div>
+              <div><small>Validación</small><h2>Políticas y Pruebas</h2></div>
+            </div>
+            <button class="check-btn" data-step="5" type="button"><i class="fa-regular fa-circle"></i> Listo</button>
+          </div>
+          <ul class="clean-list">
+            <li><i class="fa-solid fa-check"></i><span>Llena <strong>Seguridad de datos</strong> (Data Safety) y clasificación de edad (IARC).</span></li>
+            <li><i class="fa-solid fa-check"></i><span>Si tu app tiene login, agrega un <strong>usuario demo</strong> para los revisores.</span></li>
+            <li><i class="fa-solid fa-check"></i><span>Cuentas personales nuevas: <strong>12 testers por 14 días</strong> en prueba cerrada.</span></li>
+          </ul>
+        </div>
+        <div class="cmd-box" style="justify-content: center; color: #fda4af;">
+          <span>Interna → Cerrada (14 días) → Producción</span>
+        </div>
+      </article>
+
+      <!-- PASO 6 -->
+      <article class="step-card" style="--accent: var(--teal);">
+        <div>
+          <div class="step-top">
+            <div class="step-badge">
+              <div class="step-num">06</div>
+              <div><small>Lanzamiento</small><h2>Publica y Actualiza</h2></div>
+            </div>
+            <button class="check-btn" data-step="6" type="button"><i class="fa-regular fa-circle"></i> Listo</button>
+          </div>
+          <ul class="clean-list">
+            <li><i class="fa-solid fa-check"></i><span>Sube tu <code class="tag">app-release.aab</code> a Producción y envía a revisión.</span></li>
+            <li><i class="fa-solid fa-check"></i><span>Usa lanzamiento gradual (<code class="tag">10% → 100%</code>) y vigila <strong>Android Vitals</strong>.</span></li>
+            <li><i class="fa-solid fa-check"></i><span>Para actualizar: sube el <code class="tag">+1</code> en <code class="tag">pubspec.yaml</code> (<code class="tag">1.0.1+2</code>).</span></li>
+          </ul>
+        </div>
+        <div class="cmd-box" style="justify-content: center; color: #5eead4;">
+          <span>¡App publicada! Cada update = versionCode + 1</span>
+        </div>
+      </article>
+    </section>
+
+    <!-- VISUAL STORE ASSETS CHEATSHEET -->
+    <section class="assets-bar" aria-label="Medidas gráficas para Play Store">
+      <div class="section-head">
+        <h3><i class="fa-solid fa-images" style="color: var(--amber);"></i> Imágenes obligatorias en Play Store</h3>
+        <span>Tenlas listas antes de crear tu ficha</span>
+      </div>
+      <div class="assets-grid">
+        <div class="asset-chip">
+          <i class="fa-solid fa-square-check"></i>
+          <strong>Ícono de app</strong>
+          <span>512 × 512 px · PNG</span>
+        </div>
+        <div class="asset-chip">
+          <i class="fa-solid fa-panorama"></i>
+          <strong>Banner principal</strong>
+          <span>1024 × 500 px · JPG/PNG</span>
+        </div>
+        <div class="asset-chip">
+          <i class="fa-solid fa-mobile-screen"></i>
+          <strong>Capturas</strong>
+          <span>2 a 8 fotos · mín. 320 px</span>
+        </div>
+        <div class="asset-chip">
+          <i class="fa-solid fa-link"></i>
+          <strong>Privacidad</strong>
+          <span>URL pública HTTPS</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUICK DOs & DON'Ts -->
+    <section class="rules-grid">
+      <article class="rule-card">
+        <h3><i class="fa-solid fa-circle-check" style="color: var(--play);"></i> Haz esto</h3>
+        <ul class="clean-list" style="margin-bottom: 0;">
+          <li><i class="fa-solid fa-check" style="color: var(--play);"></i><span>Activa <strong>Play App Signing</strong> y respalda tu <code class="tag">.jks</code>.</span></li>
+          <li><i class="fa-solid fa-check" style="color: var(--play);"></i><span>Pon <code class="tag">*.jks</code> y <code class="tag">key.properties</code> en <code class="tag">.gitignore</code>.</span></li>
+          <li><i class="fa-solid fa-check" style="color: var(--play);"></i><span>Prueba el modo release en un celular real antes de subir.</span></li>
+        </ul>
+      </article>
+      <article class="rule-card">
+        <h3><i class="fa-solid fa-circle-xmark" style="color: var(--rose);"></i> Evita estos errores</h3>
+        <ul class="clean-list" style="margin-bottom: 0;">
+          <li><i class="fa-solid fa-xmark" style="color: var(--rose);"></i><span>Olvidar subir el número después del <code class="tag">+</code> en <code class="tag">pubspec.yaml</code>.</span></li>
+          <li><i class="fa-solid fa-xmark" style="color: var(--rose);"></i><span>Subir un <code class="tag">.apk</code> o firmar con la llave de <code class="tag">debug</code>.</span></li>
+          <li><i class="fa-solid fa-xmark" style="color: var(--rose);"></i><span>Ocultar permisos/Firebase en el formulario de Seguridad de datos.</span></li>
+        </ul>
+      </article>
+    </section>
+
+    <footer>
+      Universidad Tecnológica de Xicotepec de Juárez (UTXJ) · Integradora · Jesus Alejandro Artiaga Morales (220772)
+    </footer>
+  </div>
+
+  <script>
+    const themeBtn = document.getElementById("themeBtn");
+    const savedTheme = localStorage.getItem("infografia_theme");
+    if (savedTheme) document.documentElement.setAttribute("data-theme", savedTheme);
+
+    function syncTheme() {
+      const dark = document.documentElement.getAttribute("data-theme") === "dark";
+      themeBtn.innerHTML = dark
+        ? '<i class="fa-solid fa-sun"></i> Claro'
+        : '<i class="fa-solid fa-moon"></i> Oscuro';
+    }
+    syncTheme();
+    themeBtn.addEventListener("click", () => {
+      const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      localStorage.setItem("infografia_theme", next);
+      syncTheme();
+    });
+
+    document.querySelectorAll(".copy-mini").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const el = document.getElementById(btn.dataset.copy);
+        if (!el) return;
+        try {
+          await navigator.clipboard.writeText(el.textContent);
+          const prev = btn.textContent;
+          btn.classList.add("copied");
+          btn.textContent = "¡Listo!";
+          setTimeout(() => {
+            btn.classList.remove("copied");
+            btn.textContent = prev;
+          }, 1400);
+        } catch (_) {}
+      });
+    });
+
+    const KEY = "infografia_flutter_play_v2";
+    const done = new Set(JSON.parse(localStorage.getItem(KEY) || "[]"));
+    const progressPill = document.getElementById("progressPill");
+
+    function renderChecks() {
+      progressPill.textContent = `${done.size} / 6 pasos`;
+      document.querySelectorAll(".check-btn").forEach((btn) => {
+        const ok = done.has(btn.dataset.step);
+        btn.classList.toggle("done", ok);
+        btn.innerHTML = ok
+          ? '<i class="fa-solid fa-circle-check"></i> Listo'
+          : '<i class="fa-regular fa-circle"></i> Listo';
+      });
+    }
+
+    document.querySelectorAll(".check-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = btn.dataset.step;
+        if (done.has(id)) done.delete(id);
+        else done.add(id);
+        localStorage.setItem(KEY, JSON.stringify([...done]));
+        renderChecks();
+      });
+    });
+
+    renderChecks();
+  </script>
+</body>
+</html>
