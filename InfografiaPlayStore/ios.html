@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Infografía: Subir app Flutter a App Store (iOS) | 220772</title>
+  <meta name="description" content="Infografía visual y fácil de leer para publicar una aplicación Flutter en Apple App Store (iOS)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <style>
+    :root {
+      --bg: #070d19;
+      --bg-2: #0d1628;
+      --card: rgba(17, 26, 46, 0.78);
+      --card-soft: rgba(25, 37, 63, 0.55);
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(148, 163, 184, 0.28);
+      --text: #f1f5f9;
+      --muted: #9fb0c7;
+      --apple: #38bdf8;
+      --indigo: #818cf8;
+      --violet: #a78bfa;
+      --amber: #fbbf24;
+      --rose: #fb7185;
+      --mint: #34d399;
+      --code-bg: #050a14;
+      --shadow: 0 18px 42px rgba(2, 6, 23, 0.45);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    [data-theme="light"] {
+      --bg: #f5f7fb;
+      --bg-2: #eaeff7;
+      --card: rgba(255, 255, 255, 0.92);
+      --card-soft: rgba(241, 245, 249, 0.9);
+      --border: rgba(15, 23, 42, 0.08);
+      --border-strong: rgba(15, 23, 42, 0.16);
+      --text: #0f172a;
+      --muted: #475569;
+      --apple: #0284c7;
+      --indigo: #4f46e5;
+      --violet: #7c3aed;
+      --amber: #d97706;
+      --rose: #e11d48;
+      --mint: #059669;
+      --code-bg: #0f172a;
+      --shadow: 0 16px 38px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background: linear-gradient(160deg, var(--bg), var(--bg-2));
+      line-height: 1.55;
+      min-height: 100vh;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; }
+
+    .glow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(560px circle at 12% 8%, rgba(56, 189, 248, 0.14), transparent 65%),
+        radial-gradient(540px circle at 88% 18%, rgba(129, 140, 248, 0.14), transparent 65%),
+        radial-gradient(520px circle at 50% 92%, rgba(52, 211, 153, 0.10), transparent 65%);
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      width: min(1060px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 12px;
+      z-index: 40;
+      margin-top: 14px;
+      padding: 10px 16px;
+      border-radius: 18px;
+      background: var(--card);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: "Outfit", sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #38bdf8, #6366f1);
+      color: #fff;
+      font-size: 1rem;
+    }
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .pill-progress {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      color: var(--apple);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--card-soft);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.18s var(--ease), border-color 0.18s ease;
+    }
+    .btn:hover { transform: translateY(-1px); border-color: var(--apple); }
+
+    .hero {
+      text-align: center;
+      padding: 40px 0 28px;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(129, 140, 248, 0.16);
+      border: 1px solid rgba(129, 140, 248, 0.35);
+      color: var(--indigo);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      font-family: "Outfit", sans-serif;
+      font-size: clamp(2rem, 4.4vw, 3.1rem);
+      line-height: 1.08;
+      margin: 0 auto 12px;
+      max-width: 19ch;
+      letter-spacing: -0.02em;
+    }
+    .hero h1 span {
+      background: linear-gradient(120deg, #38bdf8, #818cf8);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero p {
+      margin: 0 auto 24px;
+      max-width: 55ch;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      max-width: 840px;
+      margin: 0 auto;
+    }
+    .kpi {
+      padding: 16px 14px;
+      border-radius: 18px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+    .kpi strong {
+      display: block;
+      font-family: "Outfit", sans-serif;
+      font-size: 1.4rem;
+      line-height: 1.1;
+      margin-bottom: 4px;
+    }
+    .kpi span {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin: 28px 0;
+    }
+    .step-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 24px;
+      border-radius: 24px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      transition: transform 0.2s var(--ease), border-color 0.2s ease;
+    }
+    .step-card:hover {
+      transform: translateY(-3px);
+      border-color: color-mix(in srgb, var(--accent) 50%, var(--border));
+    }
+    .step-card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: var(--accent);
+    }
+    .step-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .step-num {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-family: "Outfit", sans-serif;
+      font-weight: 800;
+      font-size: 1rem;
+      color: #fff;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+    .step-badge small {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+    }
+    .step-badge h2 {
+      font-family: "Outfit", sans-serif;
+      font-size: 1.24rem;
+      margin: 0;
+      line-height: 1.15;
+    }
+    .check-btn {
+      border: 1px solid var(--border-strong);
+      background: var(--card-soft);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+      transition: all 0.2s ease;
+    }
+    .check-btn.done {
+      background: rgba(52, 211, 153, 0.16);
+      border-color: rgba(52, 211, 153, 0.45);
+      color: var(--mint);
+    }
+
+    .clean-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .clean-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+    .clean-list li i {
+      color: var(--accent);
+      margin-top: 4px;
+      flex-shrink: 0;
+      font-size: 0.85rem;
+    }
+    .clean-list strong { color: var(--text); }
+
+    code.tag {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.79rem;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: color-mix(in srgb, var(--accent) 14%, transparent);
+      color: var(--text);
+    }
+
+    .cmd-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 13px;
+      border-radius: 13px;
+      background: var(--code-bg);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.78rem;
+      color: #e2e8f0;
+      overflow-x: auto;
+    }
+    .cmd-box span { white-space: nowrap; }
+    .copy-mini {
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      background: rgba(255, 255, 255, 0.08);
+      color: #e2e8f0;
+      border-radius: 8px;
+      padding: 4px 9px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .copy-mini.copied { background: rgba(52, 211, 153, 0.28); border-color: #34d399; color: #6ee7b7; }
+
+    .assets-bar {
+      padding: 22px 24px;
+      border-radius: 24px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .section-head h3 {
+      font-family: "Outfit", sans-serif;
+      font-size: 1.18rem;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .section-head span { font-size: 0.8rem; color: var(--muted); }
+
+    .assets-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .asset-chip {
+      padding: 15px;
+      border-radius: 16px;
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      text-align: center;
+    }
+    .asset-chip i {
+      font-size: 1.3rem;
+      color: var(--indigo);
+      margin-bottom: 8px;
+    }
+    .asset-chip strong { display: block; font-size: 0.9rem; margin-bottom: 2px; }
+    .asset-chip span { font-size: 0.78rem; color: var(--muted); font-family: "JetBrains Mono", monospace; }
+
+    .rules-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 34px;
+    }
+    .rule-card {
+      padding: 22px 24px;
+      border-radius: 22px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+    .rule-card h3 {
+      font-family: "Outfit", sans-serif;
+      margin: 0 0 12px;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px 0 36px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+    @media (max-width: 820px) {
+      .steps-grid, .rules-grid { grid-template-columns: 1fr; }
+      .kpi-row, .assets-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 480px) {
+      .kpi-row, .assets-grid { grid-template-columns: 1fr; }
+    }
+    @media print {
+      .glow, .topbar, .copy-mini, .check-btn { display: none !important; }
+      body { background: #fff !important; color: #0f172a !important; }
+      .step-card, .kpi, .assets-bar, .rule-card {
+        background: #fff !important;
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="glow" aria-hidden="true"></div>
+
+  <div class="container">
+    <header class="topbar">
+      <div class="brand">
+        <a class="btn" href="../index.html"><i class="fa-solid fa-arrow-left"></i> Portafolio</a>
+        <div class="brand-icon"><i class="fa-brands fa-apple"></i></div>
+        <span>Flutter → App Store (iOS)</span>
+      </div>
+      <div class="actions">
+        <a class="btn" href="index.html"><i class="fa-brands fa-google-play"></i> Ver Android</a>
+        <span class="pill-progress" id="progressPill">0 / 6 pasos</span>
+        <a class="btn" href="infografia-flutter-appstore.png" download="infografia-flutter-appstore.png"><i class="fa-regular fa-image"></i> PNG</a>
+        <button class="btn" onclick="window.print()" type="button"><i class="fa-solid fa-print"></i> PDF</button>
+        <button class="btn" id="themeBtn" type="button"><i class="fa-solid fa-sun"></i> Claro</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <span class="eyebrow"><i class="fa-brands fa-apple"></i> Guía Visual iOS</span>
+      <h1>Publica tu app de <span>Flutter en App Store</span></h1>
+      <p>Todo el flujo resumido en 6 pasos claros: configura Xcode, firma con Apple, compila tu <code class="tag">.ipa</code>, prueba en TestFlight y pasa App Review.</p>
+
+      <div class="kpi-row">
+        <div class="kpi"><strong style="color: var(--indigo);">$99 USD</strong><span>Suscripción anual Apple</span></div>
+        <div class="kpi"><strong style="color: var(--apple);">.IPA</strong><span>Paquete para iOS</span></div>
+        <div class="kpi"><strong style="color: var(--violet);">macOS</strong><span>Xcode requerido (o CI cloud)</span></div>
+        <div class="kpi"><strong style="color: var(--mint);">24 – 48 h</strong><span>Revisión de App Review</span></div>
+      </div>
+    </section>
+
+    <section class="steps-grid">
+      <!-- PASO 1 -->
+      <article class="step-card" style="--accent: var(--apple);">
+        <div>
+          <div class="step-top">
+            <div class="step-badge">
+              <div class="step-num">01</div>
+              <div><small>Configuración</small><h2>Prepara tu proyecto iOS</h2></div>
+            </div>
+            <button class="check-btn" data-step="1" type="button"><i class="fa-regular fa-circle"></i> Listo</button>
+          </div>
+          <ul class="clean-list">
+            <li><i class="fa-solid fa-check"></i><span>Define un <strong>Bundle Identifier</strong> único en Xcode (ej. <code class="tag">com.utxj.miapp</code>).</span></li>
+            <li><i class="fa-solid fa-check"></i><span>Configura versión en <code class="tag">pubspec.yaml</code> (<code class="tag">1.0.0+1</code>) e ícono sin transparencia.</span></li>
+            <li><i class="fa-solid fa-check"></i><span>Explica cada permiso (cámara, GPS, fotos) en <code class="tag">ios/Runner/Info.plist</code>.</span></li>
+          </ul>
+        </div>
+        <div class="cmd-box">
+          <span id="cmd1">open ios/Runner.xcworkspace</span>
+          <button class="copy-mini" data-copy="cmd1" type="button">Copiar</button>
+        </div>
+      </article>
+
+      <!-- PASO 2 -->
+      <article class="step-card" style="--accent: var(--indigo);">
+        <div>
+          <div class="step-top">
+            <div class="step-badge">
+              <div class="step-num">02</div>
+              <div><small>Certificados</small><h2>Cuenta Apple y Firma</h2></div>
+            </div>
+            <button class="check-btn" data-step="2" type="button"><i class="fa-regular fa-circle"></i> Listo</button>
+          </div>
+          <ul class="clean-list">
+            <li><i class="fa-solid fa-check"></i><span>Únete al <strong>Apple Developer Program</strong> (<strong>$99 USD/año</strong>).</span></li>
+            <li><i class="fa-solid fa-check"></i><span>Registra el <strong>App ID</strong> en developer.apple.com con el mismo Bundle ID.</span></li>
+            <li><i class="fa-solid fa-check"></i><span>En Xcode → <strong>Signing &amp; Capabilities</strong> activa gestión automática con tu Team.</span></li>
+          </ul>
+        </div>
+        <div class="cmd-box" style="justify-content: center; color: #c7d2fe;">
+          <span>Xcode → Runner → Automatically manage signing</span>
+        </div>
+      </article>
+
+      <!-- PASO 3 -->
+      <article class="step-card" style="--accent: var(--violet);">
+        <div>
+          <div class="step-top">
+            <div class="step-badge">
+              <div class="step-num">03</div>
+              <div><small>Compilación</small><h2>Genera el archivo .IPA</h2></div>
+            </div>
+            <button class="check-btn" data-step="3" type="button"><i class="fa-regular fa-circle"></i> Listo</button>
+          </div>
+          <ul class="clean-list">
+            <li><i class="fa-solid fa-check"></i><span>Desde Mac ejecuta <code class="tag">flutter build ipa</code> (instala Pods y compila Release).</span></li>
+            <li><i class="fa-solid fa-check"></i><span>¿Estás en Windows? Usa <strong>Codemagic</strong> o GitHub Actions con macOS.</span></li>
+            <li><i class="fa-solid fa-check"></i><span>El paquete listo queda en <code class="tag">build/ios/ipa/</code> (o en Xcode Organizer).</span></li>
+          </ul>
+        </div>
+        <div class="cmd-box">
+          <span id="cmd3">flutter clean &amp;&amp; flutter build ipa --release</span>
+          <button class="copy-mini" data-copy="cmd3" type="button">Copiar</button>
+        </div>
+      </article>
+
+      <!-- PASO 4 -->
+      <article class="step-card" style="--accent: var(--amber);">
+        <div>
+          <div class="step-top">
+            <div class="step-badge">
+              <div class="step-num">04</div>
+              <div><small>Tienda</small><h2>Sube a App Store Connect</h2></div>
+            </div>
+            <button class="check-btn" data-step="4" type="button"><i class="fa-regular fa-circle"></i> Listo</button>
+          </div>
+          <ul class="clean-list">
+            <li><i class="fa-solid fa-check"></i><span>Crea tu app en <strong>appstoreconnect.apple.com</strong> con su Bundle ID.</span></li>
+            <li><i class="fa-solid fa-check"></i><span>Sube el <code class="tag">.ipa</code> con la app <strong>Transporter</strong> o Xcode → Distribute App.</span></li>
+            <li><i class="fa-solid fa-check"></i><span>Completa descripción, palabras clave, capturas y <strong>Política de Privacidad</strong>.</span></li>
+          </ul>
+        </div>
+        <div class="cmd-box" style="justify-content: center; color: #fde68a;">
+          <span>Xcode Organizer / Transporter → App Store Connect</span>
+        </div>
+      </article>
+
+      <!-- PASO 5 -->
+      <article class="step-card" style="--accent: var(--rose);">
+        <div>
+          <div class="step-top">
+            <div class="step-badge">
+              <div class="step-num">05</div>
+              <div><small>Beta</small><h2>Prueba con TestFlight</h2></div>
+            </div>
+            <button class="check-btn" data-step="5" type="button"><i class="fa-regular fa-circle"></i> Listo</button>
+          </div>
+          <ul class="clean-list">
+            <li><i class="fa-solid fa-check"></i><span><strong>TestFlight Interno:</strong> hasta 100 testers de tu equipo al instante.</span></li>
+            <li><i class="fa-solid fa-check"></i><span><strong>TestFlight Externo:</strong> hasta 10,000 usuarios por enlace (revisión breve).</span></li>
+            <li><i class="fa-solid fa-check"></i><span>Valida en un iPhone real que no haya crashes ni fallos de layout/notch.</span></li>
+          </ul>
+        </div>
+        <div class="cmd-box" style="justify-content: center; color: #fda4af;">
+          <span>App Store Connect → TestFlight → Invitar testers</span>
+        </div>
+      </article>
+
+      <!-- PASO 6 -->
+      <article class="step-card" style="--accent: var(--mint);">
+        <div>
+          <div class="step-top">
+            <div class="step-badge">
+              <div class="step-num">06</div>
+              <div><small>Lanzamiento</small><h2>App Review y Publicación</h2></div>
+            </div>
+            <button class="check-btn" data-step="6" type="button"><i class="fa-regular fa-circle"></i> Listo</button>
+          </div>
+          <ul class="clean-list">
+            <li><i class="fa-solid fa-check"></i><span>Llena <strong>Privacidad de la app</strong> y da <strong>cuenta demo</strong> si requiere login.</span></li>
+            <li><i class="fa-solid fa-check"></i><span>Envía a <strong>App Review</strong> (revisión humana en 24–48 horas).</span></li>
+            <li><i class="fa-solid fa-check"></i><span>Activa <strong>Phased Release</strong> (7 días); para actualizar sube <code class="tag">+1</code> (<code class="tag">1.0.1+2</code>).</span></li>
+          </ul>
+        </div>
+        <div class="cmd-box" style="justify-content: center; color: #6ee7b7;">
+          <span>¡Publicada en App Store! Cada update = build + 1</span>
+        </div>
+      </article>
+    </section>
+
+    <section class="assets-bar" aria-label="Imágenes obligatorias para App Store">
+      <div class="section-head">
+        <h3><i class="fa-solid fa-images" style="color: var(--indigo);"></i> Imágenes obligatorias en App Store</h3>
+        <span>Sin transparencia en el ícono</span>
+      </div>
+      <div class="assets-grid">
+        <div class="asset-chip">
+          <i class="fa-solid fa-square-check"></i>
+          <strong>Ícono de app</strong>
+          <span>1024 × 1024 px · PNG opaco</span>
+        </div>
+        <div class="asset-chip">
+          <i class="fa-solid fa-mobile-screen"></i>
+          <strong>Capturas iPhone</strong>
+          <span>6.7" (1290×2796) · 3–10 fotos</span>
+        </div>
+        <div class="asset-chip">
+          <i class="fa-solid fa-tablet-screen-button"></i>
+          <strong>Capturas iPad</strong>
+          <span>12.9" / 13" (si soporta iPad)</span>
+        </div>
+        <div class="asset-chip">
+          <i class="fa-solid fa-link"></i>
+          <strong>Privacidad y Soporte</strong>
+          <span>URLs públicas HTTPS</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="rules-grid">
+      <article class="rule-card">
+        <h3><i class="fa-solid fa-circle-check" style="color: var(--mint);"></i> Haz esto</h3>
+        <ul class="clean-list" style="margin-bottom: 0;">
+          <li><i class="fa-solid fa-check" style="color: var(--mint);"></i><span>Usa <strong>TestFlight</strong> en un iPhone físico antes de enviar a revisión.</span></li>
+          <li><i class="fa-solid fa-check" style="color: var(--mint);"></i><span>Redacta textos claros en <code class="tag">Info.plist</code> explicando para qué usas cada permiso.</span></li>
+          <li><i class="fa-solid fa-check" style="color: var(--mint);"></i><span>Incluye botón <strong>Eliminar cuenta</strong> si tu app permite crear cuentas.</span></li>
+        </ul>
+      </article>
+      <article class="rule-card">
+        <h3><i class="fa-solid fa-circle-xmark" style="color: var(--rose);"></i> Evita estos errores</h3>
+        <ul class="clean-list" style="margin-bottom: 0;">
+          <li><i class="fa-solid fa-xmark" style="color: var(--rose);"></i><span>Subir un ícono PNG con canal alfa/transparencia (rechazo automático).</span></li>
+          <li><i class="fa-solid fa-xmark" style="color: var(--rose);"></i><span>Mandar la app con textos "Demo", "Próximamente" o pantallas vacías.</span></li>
+          <li><i class="fa-solid fa-xmark" style="color: var(--rose);"></i><span>Olvidar credenciales demo en App Review si tu app pide iniciar sesión.</span></li>
+        </ul>
+      </article>
+    </section>
+
+    <footer>
+      Universidad Tecnológica de Xicotepec de Juárez (UTXJ) · Integradora · Jesus Alejandro Artiaga Morales (220772)
+    </footer>
+  </div>
+
+  <script>
+    const themeBtn = document.getElementById("themeBtn");
+    const savedTheme = localStorage.getItem("infografia_theme");
+    if (savedTheme) document.documentElement.setAttribute("data-theme", savedTheme);
+
+    function syncTheme() {
+      const dark = document.documentElement.getAttribute("data-theme") === "dark";
+      themeBtn.innerHTML = dark
+        ? '<i class="fa-solid fa-sun"></i> Claro'
+        : '<i class="fa-solid fa-moon"></i> Oscuro';
+    }
+    syncTheme();
+    themeBtn.addEventListener("click", () => {
+      const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      localStorage.setItem("infografia_theme", next);
+      syncTheme();
+    });
+
+    document.querySelectorAll(".copy-mini").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const el = document.getElementById(btn.dataset.copy);
+        if (!el) return;
+        try {
+          await navigator.clipboard.writeText(el.textContent);
+          const prev = btn.textContent;
+          btn.classList.add("copied");
+          btn.textContent = "¡Listo!";
+          setTimeout(() => {
+            btn.classList.remove("copied");
+            btn.textContent = prev;
+          }, 1400);
+        } catch (_) {}
+      });
+    });
+
+    const KEY = "infografia_flutter_ios_v1";
+    const done = new Set(JSON.parse(localStorage.getItem(KEY) || "[]"));
+    const progressPill = document.getElementById("progressPill");
+
+    function renderChecks() {
+      progressPill.textContent = `${done.size} / 6 pasos`;
+      document.querySelectorAll(".check-btn").forEach((btn) => {
+        const ok = done.has(btn.dataset.step);
+        btn.classList.toggle("done", ok);
+        btn.innerHTML = ok
+          ? '<i class="fa-solid fa-circle-check"></i> Listo'
+          : '<i class="fa-regular fa-circle"></i> Listo';
+      });
+    }
+
+    document.querySelectorAll(".check-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = btn.dataset.step;
+        if (done.has(id)) done.delete(id);
+        else done.add(id);
+        localStorage.setItem(KEY, JSON.stringify([...done]));
+        renderChecks();
+      });
+    });
+
+    renderChecks();
+  </script>
+</body>
+</html>
